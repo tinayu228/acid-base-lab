@@ -1,0 +1,2009 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>酸鹼指示劑互動實驗室｜國小自然互動教學</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: #f0f7ff;
+      user-select: none;
+      -webkit-user-select: none;
+      overflow-x: hidden;
+    }
+
+    .no-native-drag {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-user-drag: none;
+      touch-action: none;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-2.5px) scaleY(1.03); }
+    }
+    .liquid-surface {
+      animation: wave 2.8s ease-in-out infinite;
+      transform-origin: bottom;
+    }
+
+    @keyframes bubbleRise {
+      0% { transform: translateY(0px); opacity: 0; }
+      20% { opacity: 0.9; }
+      80% { opacity: 0.75; }
+      100% { transform: translateY(-100px); opacity: 0; }
+    }
+    .soda-bubble {
+      animation: bubbleRise 2.2s ease-in infinite;
+    }
+
+    @keyframes dropFallBeaker {
+      0% { transform: translateY(0) scale(0.85); opacity: 1; }
+      75% { transform: translateY(82px) scale(1.1); opacity: 1; }
+      100% { transform: translateY(105px) scale(1.7); opacity: 0; }
+    }
+    .animate-drop-beaker {
+      animation: dropFallBeaker 0.6s cubic-bezier(0.4, 0, 0.8, 1) forwards;
+    }
+
+    @keyframes paperDropFall {
+      0% { transform: translateY(-12px) scale(0.8); opacity: 0; }
+      25% { transform: translateY(-4px) scale(1); opacity: 1; }
+      85% { transform: translateY(14px) scale(1.05); opacity: 1; }
+      100% { transform: translateY(18px) scale(1.5); opacity: 0; }
+    }
+    .animate-paper-drop {
+      animation: paperDropFall 0.52s cubic-bezier(0.3, 0, 0.7, 1) forwards;
+    }
+
+    @keyframes stainSpread {
+      0% { transform: scale(0.15); opacity: 0.35; }
+      65% { transform: scale(1.1); opacity: 0.96; }
+      100% { transform: scale(1); opacity: 0.93; }
+    }
+    .animate-stain {
+      transform-origin: center;
+      animation: stainSpread 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes bulbSqueeze {
+      0%, 100% { transform: scaleX(1) scaleY(1); }
+      40% { transform: scaleX(0.82) scaleY(1.08); }
+      75% { transform: scaleX(1.06) scaleY(0.96); }
+    }
+    .animate-squeeze {
+      transform-origin: center;
+      animation: bulbSqueeze 0.42s ease-in-out;
+    }
+
+    @keyframes pulseGuide {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.38); }
+      50% { box-shadow: 0 0 0 6px rgba(14, 165, 233, 0); }
+    }
+    .paper-ready-guide {
+      animation: pulseGuide 1.8s infinite;
+      border-color: #38bdf8 !important;
+    }
+
+    .paper-hover-target {
+      transform: scale(1.04) !important;
+      border-color: #0284c7 !important;
+      background-color: #e0f2fe !important;
+      box-shadow: 0 8px 20px -4px rgba(2, 132, 199, 0.35) !important;
+    }
+
+    .beaker-hover-target {
+      filter: drop-shadow(0 0 18px rgba(147, 51, 234, 0.65));
+      transform: scale(1.03);
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800">
+
+  <!-- 頂部導覽列 -->
+  <header class="bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 text-white shadow-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="bg-white/20 p-2 rounded-xl backdrop-blur-xs shadow-inner">
+          <svg class="w-6 h-6 sm:w-7 sm:h-7 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 3h6m-5 0v5.5L4.5 18A2 2 0 006.2 21h11.6a2 2 0 001.7-3L14 8.5V3" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6.5 15h11" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-xl font-black tracking-wide flex items-center gap-2">
+            酸鹼指示劑互動實驗室
+            <span class="hidden md:inline-block text-xs font-bold bg-amber-400 text-slate-900 px-2.5 py-0.5 rounded-full">國小自然互動教學</span>
+          </h1>
+          <p class="text-[11px] sm:text-xs text-sky-100 hidden sm:block">水溶液的酸鹼性質與指示劑變色觀察</p>
+        </div>
+      </div>
+
+      <nav class="flex items-center bg-blue-900/40 p-1 rounded-xl border border-white/15 backdrop-blur-xs">
+        <button id="tab-explore" onclick="switchMode('explore')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-blue-700 shadow">
+          🧪 實驗探索
+        </button>
+        <button id="tab-challenge" onclick="switchMode('challenge')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-white hover:bg-white/15">
+          🎯 闖關挑戰
+        </button>
+        <button id="tab-teacher" onclick="switchMode('teacher')" class="px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-white hover:bg-white/15">
+          ⚙️ 教師自訂管理
+        </button>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-sound" onclick="toggleSound()" title="切換音效" class="p-2 rounded-xl bg-white/15 hover:bg-white/25 transition text-white text-xs sm:text-sm font-bold flex items-center gap-1">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden lg:inline text-xs">音效開</span>
+        </button>
+        <button onclick="openColorChartModal()" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 font-bold text-xs sm:text-sm shadow transition flex items-center gap-1">
+          🎨 指示劑比色卡
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="toast-container" class="fixed top-18 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-full max-w-md px-4"></div>
+  <div id="floating-drag-ghost" class="fixed top-0 left-0 z-50 pointer-events-none hidden" style="transform: translate3d(-9999px, -9999px, 0);"></div>
+
+  <!-- 主內容區塊 -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5">
+
+    <!-- ==================== 模式 1 & 2 共用實驗室介面 ==================== -->
+    <div id="lab-workspace" class="flex flex-col lg:flex-row gap-5 items-stretch">
+
+      <!-- 左側欄：100% 留給待測水溶液選擇櫃（完全移除實驗操作小幫手） -->
+      <aside class="w-full lg:w-[310px] shrink-0 flex flex-col">
+
+        <!-- 【探索模式】8 種水溶液選擇櫃 -->
+        <div id="panel-explore-solutions" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5 flex-1 flex flex-col">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-base sm:text-lg font-black text-slate-800 flex items-center gap-2">
+              <span class="w-2.5 h-6 bg-sky-500 rounded-full inline-block"></span>
+              選擇待測水溶液
+            </h2>
+            <span id="solution-count-badge" class="text-xs font-bold bg-sky-100 text-sky-700 px-2.5 py-1 rounded-full">共 8 種</span>
+          </div>
+          <p class="text-xs text-slate-500 mb-3.5">點擊下方試劑瓶，將水溶液倒入實驗燒杯中：</p>
+          
+          <div id="solution-grid" class="grid grid-cols-2 lg:grid-cols-1 gap-3 flex-1 content-start">
+            <!-- 由 renderSolutionGrid() 動態生成 -->
+          </div>
+        </div>
+
+        <!-- 【闖關模式】未知水溶液任務卡 -->
+        <div id="panel-challenge-box" class="hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 rounded-2xl shadow-md border-2 border-indigo-200 p-4 sm:p-5 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-indigo-600 text-white text-xs font-black px-3 py-1 rounded-full tracking-wide">
+                🕵️ 猜猜我是誰
+              </span>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-600">得分：</span>
+                <span id="challenge-score" class="text-lg font-black text-amber-600 bg-amber-100 px-2.5 py-0.5 rounded-lg">0</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-xl p-3.5 border border-indigo-100 my-3 shadow-2xs">
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-bold text-indigo-500">目前題目</span>
+                <span id="challenge-streak" class="text-xs font-bold text-emerald-600">連對 0 題 🔥</span>
+              </div>
+              <h3 id="mystery-title" class="text-xl font-black text-slate-800">未知液體 A</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                請用滴管吸取燒杯液體滴在右側試紙上，或將液體指示劑滴入，觀察變色後作答！
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between bg-slate-100 p-1 rounded-xl mb-3 text-xs font-bold">
+              <button id="qtype-name" onclick="setChallengeType('name')" class="flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition">
+                猜水溶液名稱
+              </button>
+              <button id="qtype-nature" onclick="setChallengeType('nature')" class="flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+                判斷酸鹼性質
+              </button>
+            </div>
+
+            <p id="challenge-prompt-label" class="text-xs font-bold text-slate-700 mb-2">請選出這杯未知液體的名稱：</p>
+            <div id="challenge-options" class="grid grid-cols-2 gap-2 mb-4">
+              <!-- 動態生成選項 -->
+            </div>
+          </div>
+
+          <button onclick="nextChallengeQuestion()" class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow transition flex items-center justify-center gap-1.5">
+            🔄 換下一杯未知液體
+          </button>
+        </div>
+      </aside>
+
+      <!-- 右側主區塊：實驗桌操作區 + 自動實驗紀錄表 -->
+      <section class="flex-1 min-w-0 flex flex-col gap-5">
+
+        <!-- 實驗桌主舞台 -->
+        <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden flex flex-col">
+          <div class="bg-slate-50 border-b border-slate-200 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-bold text-slate-500">目前燒杯內液體：</span>
+              <span id="current-beaker-label" class="text-base sm:text-lg font-black text-blue-700 bg-blue-50 border border-blue-200 px-3 py-0.5 rounded-xl">
+                食鹽水
+              </span>
+              <span id="current-beaker-badge" class="hidden text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600">
+                性質待測
+              </span>
+            </div>
+
+            <button onclick="resetBeaker(false)" class="px-3.5 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 active:scale-95 text-sky-900 font-bold text-xs sm:text-sm transition flex items-center gap-1.5 border border-sky-200">
+              <span>🧼</span> 清洗燒杯 / 重倒一杯
+            </button>
+          </div>
+
+          <div class="relative bg-gradient-to-b from-sky-50/75 via-white to-amber-50/40 p-4 sm:p-6 min-h-[430px] flex flex-col md:flex-row items-center justify-around gap-5">
+            <div class="absolute bottom-0 inset-x-0 h-14 bg-gradient-to-t from-amber-200/55 to-amber-100/30 border-t border-amber-300/50 pointer-events-none"></div>
+
+            <!-- 左側：透明燒杯 + 待測液吸取滴管 -->
+            <div class="relative z-10 flex flex-col items-center justify-center w-full md:w-[44%]">
+              <div class="mb-1.5 flex items-center justify-center w-full">
+                <button id="btn-draw-pipette" onclick="drawSampleWithPipette(false)"
+                        class="px-3.5 py-1.5 rounded-full text-xs font-black transition shadow-xs border flex items-center gap-1.5 bg-white hover:bg-sky-50 text-sky-700 border-sky-300 active:scale-95">
+                  <span id="pipette-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-300 inline-block"></span>
+                  <span id="pipette-status-text">步驟1：點燒杯或滴管吸取水溶液</span>
+                </button>
+              </div>
+
+              <div id="dropper-animation-stage" class="h-12 w-40 relative flex items-end justify-center pointer-events-none"></div>
+
+              <div id="beaker-interactive-zone"
+                   class="no-native-drag relative w-52 h-64 flex items-center justify-center transition-transform duration-200 rounded-2xl cursor-pointer group">
+                <svg viewBox="0 0 220 270" class="w-full h-full drop-shadow-md overflow-visible pointer-events-none">
+                  <defs>
+                    <clipPath id="beaker-clip">
+                      <path d="M 42 65 L 42 225 Q 42 245 62 245 L 158 245 Q 178 245 178 225 L 178 65 Z" />
+                    </clipPath>
+                    <linearGradient id="glass-shine" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="rgba(255,255,255,0.7)" />
+                      <stop offset="20%" stop-color="rgba(255,255,255,0.1)" />
+                      <stop offset="85%" stop-color="rgba(255,255,255,0.05)" />
+                      <stop offset="100%" stop-color="rgba(255,255,255,0.45)" />
+                    </linearGradient>
+                  </defs>
+
+                  <path d="M 40 60 L 40 225 Q 40 247 62 247 L 158 247 Q 180 247 180 225 L 180 60" 
+                        fill="rgba(241, 245, 249, 0.65)" />
+
+                  <g clip-path="url(#beaker-clip)">
+                    <rect id="beaker-liquid" x="35" y="125" width="150" height="125" 
+                          fill="#e0f2fe" fill-opacity="0.72"
+                          style="transition: fill 0.8s ease, fill-opacity 0.8s ease;" />
+                    <ellipse id="beaker-liquid-top" cx="110" cy="125" rx="68" ry="8" 
+                             fill="#bae6fd" fill-opacity="0.88" class="liquid-surface"
+                             style="transition: fill 0.8s ease, fill-opacity 0.8s ease;" />
+
+                    <g id="soda-bubbles-group" class="hidden">
+                      <circle cx="65" cy="230" r="2.8" fill="white" class="soda-bubble" style="animation-delay: 0s;" />
+                      <circle cx="88" cy="235" r="2.2" fill="white" class="soda-bubble" style="animation-delay: 0.6s;" />
+                      <circle cx="112" cy="228" r="3.2" fill="white" class="soda-bubble" style="animation-delay: 1.2s;" />
+                      <circle cx="136" cy="236" r="2.5" fill="white" class="soda-bubble" style="animation-delay: 0.3s;" />
+                      <circle cx="155" cy="232" r="2.0" fill="white" class="soda-bubble" style="animation-delay: 1.7s;" />
+                      <circle cx="98" cy="238" r="2.6" fill="white" class="soda-bubble" style="animation-delay: 2.0s;" />
+                    </g>
+                  </g>
+
+                  <!-- 斜插在燒杯內的待測液吸取滴管 -->
+                  <g id="beaker-pipette-group" transform="translate(132, 6) rotate(22)" class="transition-opacity duration-200">
+                    <path id="pipette-bulb" d="M 6 0 C 6 -5, 22 -5, 22 0 L 24 26 L 4 26 Z" fill="#0284c7" />
+                    <rect x="2" y="24" width="24" height="6" rx="2.5" fill="#bae6fd" stroke="#0369a1" stroke-width="1" />
+                    <path d="M 7 30 L 21 30 L 17 132 L 14 146 L 11 132 Z" fill="rgba(255,255,255,0.85)" stroke="#475569" stroke-width="1.5" />
+                    <path id="pipette-inner-liquid" d="M 8.5 68 L 19.5 68 L 16.5 131 L 14 143 L 11.5 131 Z"
+                          fill="#38bdf8" fill-opacity="0"
+                          style="transition: fill 0.35s ease, fill-opacity 0.35s ease;" />
+                    <line x1="10" y1="35" x2="12" y2="125" stroke="white" stroke-width="1.5" stroke-linecap="round" opacity="0.85" />
+                  </g>
+
+                  <path d="M 42 62 L 42 225 Q 42 245 62 245 L 158 245 Q 178 245 178 225 L 178 62 Z" 
+                        fill="url(#glass-shine)" />
+
+                  <g stroke="#64748b" stroke-width="2" stroke-linecap="round" opacity="0.65">
+                    <line x1="55" y1="205" x2="72" y2="205" />
+                    <line x1="55" y1="175" x2="66" y2="175" />
+                    <line x1="55" y1="145" x2="75" y2="145" />
+                    <line x1="55" y1="115" x2="66" y2="115" />
+                    <line x1="55" y1="85" x2="72" y2="85" />
+                  </g>
+                  <g fill="#475569" font-size="10" font-weight="bold" opacity="0.75">
+                    <text x="78" y="208">100ml</text>
+                    <text x="80" y="148">200ml</text>
+                    <text x="78" y="88">300ml</text>
+                  </g>
+
+                  <path d="M 32 56 Q 38 58 40 66 L 40 225 Q 40 248 63 248 L 157 248 Q 180 248 180 225 L 180 66 Q 182 58 188 56" 
+                        fill="none" stroke="#475569" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+
+                  <g transform="translate(56, 165)">
+                    <rect x="0" y="0" width="108" height="36" rx="7" fill="white" fill-opacity="0.95" stroke="#cbd5e1" stroke-width="1.5" />
+                    <text id="svg-beaker-text" x="54" y="23" text-anchor="middle" font-size="13" font-weight="900" fill="#1e293b">
+                      食鹽水
+                    </text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="mt-2 bg-white/95 border border-slate-200 shadow-xs rounded-2xl px-4 py-2.5 text-center max-w-sm w-full">
+                <span class="text-[11px] font-bold text-slate-400 block">實驗觀察結果</span>
+                <p id="observation-text" class="text-xs sm:text-sm font-black text-slate-700 mt-0.5 leading-snug">
+                  請先點擊燒杯用滴管吸取水溶液，再點擊右側試紙滴落！
+                </p>
+              </div>
+            </div>
+
+            <!-- 右側：培養皿試紙觀察區 + 液體指示劑滴瓶架 -->
+            <div class="relative z-10 w-full md:w-[56%] flex flex-col gap-3.5">
+              
+              <!-- 試紙觀察區 -->
+              <div class="bg-white/95 backdrop-blur-xs rounded-2xl border-2 border-sky-200/90 p-3.5 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                  <h3 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+                    <span class="w-2 h-5 bg-sky-500 rounded-full inline-block"></span>
+                    培養皿試紙觀察區
+                    <span id="dish-guide-badge" class="text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full">吸取後點擊或拖曳至試紙</span>
+                  </h3>
+                  <button onclick="resetPaperDish(false)" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 active:scale-95 text-slate-700 px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                    <span>📄</span> 更換新試紙
+                  </button>
+                </div>
+
+                <div class="bg-gradient-to-b from-slate-50 to-slate-100/90 rounded-2xl border-2 border-slate-200/90 p-3 shadow-inner">
+                  <div class="grid grid-cols-3 gap-2.5">
+                    
+                    <!-- 試紙槽 1：紅色石蕊試紙 -->
+                    <div id="paper-slot-red_litmus"
+                         onclick="dropSampleOnPaper('red_litmus')"
+                         class="paper-slot-card relative flex flex-col items-center justify-between p-2.5 rounded-xl bg-white border-2 border-rose-100 hover:border-rose-400 cursor-pointer transition-all duration-150 select-none">
+                      <span class="text-xs font-black text-slate-800 mb-1.5 text-center">紅色石蕊試紙</span>
+                      <div class="relative w-full h-16 flex items-center justify-center">
+                        <div id="paper-drop-anim-red_litmus" class="absolute -top-4 inset-x-0 flex justify-center pointer-events-none z-20"></div>
+                        <div class="w-20 h-7 rounded-xs bg-rose-500 shadow-2xs border border-rose-600/30 flex items-center justify-center relative overflow-hidden">
+                          <div id="paper-stain-red_litmus" class="hidden w-7 h-7 rounded-full blur-[1px]"></div>
+                        </div>
+                      </div>
+                      <div id="paper-status-red_litmus" class="text-[11px] font-bold text-slate-400 mt-1 text-center">
+                        乾燥
+                      </div>
+                    </div>
+
+                    <!-- 試紙槽 2：藍色石蕊試紙 -->
+                    <div id="paper-slot-blue_litmus"
+                         onclick="dropSampleOnPaper('blue_litmus')"
+                         class="paper-slot-card relative flex flex-col items-center justify-between p-2.5 rounded-xl bg-white border-2 border-blue-100 hover:border-blue-400 cursor-pointer transition-all duration-150 select-none">
+                      <span class="text-xs font-black text-slate-800 mb-1.5 text-center">藍色石蕊試紙</span>
+                      <div class="relative w-full h-16 flex items-center justify-center">
+                        <div id="paper-drop-anim-blue_litmus" class="absolute -top-4 inset-x-0 flex justify-center pointer-events-none z-20"></div>
+                        <div class="w-20 h-7 rounded-xs bg-blue-500 shadow-2xs border border-blue-600/30 flex items-center justify-center relative overflow-hidden">
+                          <div id="paper-stain-blue_litmus" class="hidden w-7 h-7 rounded-full blur-[1px]"></div>
+                        </div>
+                      </div>
+                      <div id="paper-status-blue_litmus" class="text-[11px] font-bold text-slate-400 mt-1 text-center">
+                        乾燥
+                      </div>
+                    </div>
+
+                    <!-- 試紙槽 3：廣用試紙 -->
+                    <div id="paper-slot-universal"
+                         onclick="dropSampleOnPaper('universal')"
+                         class="paper-slot-card relative flex flex-col items-center justify-between p-2.5 rounded-xl bg-white border-2 border-amber-100 hover:border-amber-400 cursor-pointer transition-all duration-150 select-none">
+                      <span class="text-xs font-black text-slate-800 mb-1.5 text-center">廣用試紙</span>
+                      <div class="relative w-full h-16 flex items-center justify-center">
+                        <div id="paper-drop-anim-universal" class="absolute -top-4 inset-x-0 flex justify-center pointer-events-none z-20"></div>
+                        <div class="w-20 h-7 rounded-xs bg-amber-200 shadow-2xs border border-amber-400/40 flex items-center justify-center relative overflow-hidden">
+                          <div id="paper-stain-universal" class="hidden w-7 h-7 rounded-full blur-[1px]"></div>
+                        </div>
+                      </div>
+                      <div id="paper-status-universal" class="text-[11px] font-bold text-slate-400 mt-1 text-center">
+                        乾燥
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+              </div>
+
+              <!-- 液體指示劑滴瓶架（移除左側圖案，完整顯示紫色高麗菜汁與酚酞指示劑全名） -->
+              <div class="bg-white/95 backdrop-blur-xs rounded-2xl border border-slate-200/90 p-4 shadow-xs">
+                <div class="flex flex-wrap items-center justify-between gap-1 mb-3">
+                  <h3 class="text-sm font-black text-slate-800 flex items-center gap-1.5">
+                    <span class="w-2 h-5 bg-purple-500 rounded-full inline-block"></span>
+                    液體指示劑
+                    <span class="text-[11px] font-bold text-slate-500">（點擊或拖曳至燒杯滴入）</span>
+                  </h3>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- 液體指示劑 1：紫色高麗菜汁 -->
+                  <div id="bottle-cabbage"
+                       class="no-native-drag group flex flex-col justify-between p-3.5 rounded-2xl border-2 border-purple-200 hover:border-purple-500 bg-purple-50/50 hover:bg-purple-50 transition active:scale-98 cursor-pointer shadow-2xs">
+                    <div class="flex items-center justify-between gap-2 pointer-events-none">
+                      <div class="font-black text-base text-slate-900 whitespace-nowrap">
+                        紫色高麗菜汁
+                      </div>
+                      <span class="text-xs font-black bg-purple-600 text-white px-2.5 py-1 rounded-lg group-hover:bg-purple-700 transition shrink-0 shadow-2xs">
+                        滴入
+                      </span>
+                    </div>
+                    <div class="pointer-events-none text-xs font-bold text-purple-700/80 mt-2">
+                      點擊或拖曳滴入燒杯
+                    </div>
+                  </div>
+
+                  <!-- 液體指示劑 2：酚酞指示劑 -->
+                  <div id="bottle-phenolphthalein"
+                       class="no-native-drag group flex flex-col justify-between p-3.5 rounded-2xl border-2 border-pink-200 hover:border-pink-500 bg-pink-50/50 hover:bg-pink-50 transition active:scale-98 cursor-pointer shadow-2xs">
+                    <div class="flex items-center justify-between gap-2 pointer-events-none">
+                      <div class="font-black text-base text-slate-900 whitespace-nowrap">
+                        酚酞指示劑
+                      </div>
+                      <span class="text-xs font-black bg-pink-600 text-white px-2.5 py-1 rounded-lg group-hover:bg-pink-700 transition shrink-0 shadow-2xs">
+                        滴入
+                      </span>
+                    </div>
+                    <div class="pointer-events-none text-xs font-bold text-pink-700/80 mt-2">
+                      點擊或拖曳滴入燒杯
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+
+        <!-- 自動實驗紀錄表 -->
+        <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-base font-black text-slate-800 flex items-center gap-2">
+                📋 實驗結果自動紀錄表
+              </h3>
+              <p class="text-xs text-slate-500">每次測試會自動登記在下方表格，方便全班一起歸納酸鹼性質的變色規律！</p>
+            </div>
+            <button onclick="clearLabRecords()" class="text-xs font-bold text-slate-500 hover:text-rose-600 bg-slate-100 hover:bg-rose-50 px-3 py-1.5 rounded-lg transition">
+              🗑️ 一鍵清空紀錄
+            </button>
+          </div>
+
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-center border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 font-black border-b border-slate-200">
+                  <th class="py-2.5 px-3 text-left">水溶液名稱</th>
+                  <th class="py-2.5 px-2">紅色石蕊試紙</th>
+                  <th class="py-2.5 px-2">藍色石蕊試紙</th>
+                  <th class="py-2.5 px-2">紫色高麗菜汁</th>
+                  <th class="py-2.5 px-2">酚酞指示劑</th>
+                  <th class="py-2.5 px-2">廣用試紙</th>
+                  <th class="py-2.5 px-3">性質判定</th>
+                </tr>
+              </thead>
+              <tbody id="record-table-body" class="divide-y divide-slate-100">
+                <!-- 動態渲染實驗紀錄 -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- ==================== 模式 3：教師自訂/編輯水溶液管理介面 ==================== -->
+    <div id="teacher-workspace" class="hidden space-y-5">
+      <div class="bg-white rounded-3xl shadow-xs border border-slate-200 p-5 sm:p-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-200">
+          <div>
+            <h2 class="text-xl font-black text-slate-800 flex items-center gap-2">
+              ⚙️ 教師自訂水溶液管理面板
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              老師可在此新增、編輯或刪除水溶液（調整名稱、酸鹼分類、pH 值與液體初始顏色），設定會自動保存在本機瀏覽器並即時套用至實驗與闖關模式。
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="exportSolutionsJSON()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5">
+              📤 匯出設定 (JSON)
+            </button>
+            <label class="px-3.5 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs sm:text-sm shadow-2xs transition flex items-center gap-1.5 cursor-pointer">
+              📥 匯入設定
+              <input type="file" id="import-json-input" accept=".json" onchange="importSolutionsJSON(event)" class="hidden" />
+            </label>
+            <button onclick="confirmResetDefaults()" class="px-3.5 py-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm transition">
+              🔄 恢復預設 8 種水溶液
+            </button>
+          </div>
+        </div>
+
+        <div id="reset-confirm-bar" class="hidden my-4 bg-rose-50 border border-rose-200 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-sm font-bold text-rose-800">⚠️ 確定要清除自訂修改，恢復為系統預設的 8 種水溶液（食鹽水、糖水、白醋、小蘇打水、汽水、石灰水、稀鹽酸、氫氧化鈉水溶液）嗎？</span>
+          <div class="flex items-center gap-2">
+            <button onclick="executeResetDefaults()" class="px-4 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs">確定恢復</button>
+            <button onclick="cancelResetDefaults()" class="px-4 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs">取消</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-5">
+          <!-- 左側：新增 / 編輯表單 -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl border border-slate-200 p-4 sm:p-5 h-fit">
+            <h3 id="form-editor-title" class="text-base font-black text-slate-800 mb-4 flex items-center gap-2">
+              ➕ 新增自訂水溶液
+            </h3>
+
+            <form id="solution-editor-form" onsubmit="saveSolutionForm(event)" class="space-y-3.5">
+              <input type="hidden" id="edit-sol-id" value="" />
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">水溶液名稱 <span class="text-rose-500">*</span></label>
+                <input type="text" id="edit-sol-name" required maxlength="14" placeholder="例如：黑咖啡、洗碗精、牛奶"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">酸鹼性分類 <span class="text-rose-500">*</span></label>
+                  <select id="edit-sol-category" onchange="syncDefaultPhByCategory()"
+                          class="w-full px-3 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <option value="strong_acid">強酸性</option>
+                    <option value="weak_acid" selected>弱酸性</option>
+                    <option value="neutral">中性</option>
+                    <option value="weak_base">弱鹼性</option>
+                    <option value="strong_base">強鹼性</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">pH 值 (1.0 ~ 14.0)</label>
+                  <input type="number" id="edit-sol-ph" step="0.5" min="1" max="14" value="3.0" required
+                         class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">液體初始顏色</label>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="selectPresetColor('#e0f2fe')" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-[#e0f2fe]" title="清澈無色"></button>
+                  <button type="button" onclick="selectPresetColor('#fef08a')" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-[#fef08a]" title="淡黃色"></button>
+                  <button type="button" onclick="selectPresetColor('#fed7aa')" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-[#fed7aa]" title="淡橘褐色"></button>
+                  <button type="button" onclick="selectPresetColor('#78350f')" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-[#78350f]" title="深咖啡色"></button>
+                  <button type="button" onclick="selectPresetColor('#f1f5f9')" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-[#f1f5f9]" title="微乳白色"></button>
+                  <button type="button" onclick="selectPresetColor('#bbf7d0')" class="w-7 h-7 rounded-full border-2 border-slate-300 bg-[#bbf7d0]" title="淡綠色"></button>
+                  <input type="color" id="edit-sol-color" value="#e0f2fe" class="w-8 h-8 rounded cursor-pointer border-0 bg-transparent" title="自訂顏色" />
+                </div>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <input type="checkbox" id="edit-sol-fizzy" class="w-4 h-4 rounded text-blue-600 focus:ring-blue-500" />
+                <label for="edit-sol-fizzy" class="text-xs font-bold text-slate-700 cursor-pointer">顯示微氣泡動畫特效（適合汽水等碳酸飲料）</label>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">生活小補充 / 說明（選填）</label>
+                <input type="text" id="edit-sol-note" maxlength="40" placeholder="例如：含有醋酸，聞起來有酸味"
+                       class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              </div>
+
+              <div class="pt-2 flex items-center gap-2">
+                <button type="submit" class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow transition">
+                  💾 儲存水溶液
+                </button>
+                <button type="button" id="btn-cancel-edit" onclick="resetEditorForm()" class="hidden px-4 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-sm transition">
+                  取消編輯
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- 右側：現有水溶液清單管理 -->
+          <div class="lg:col-span-7">
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-base font-black text-slate-800">🧪 目前實驗室水溶液清單</h3>
+              <span class="text-xs text-slate-500">點擊「編輯」可修改數值與名稱</span>
+            </div>
+
+            <div id="teacher-solution-list" class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+              <!-- 動態生成可編輯的水溶液卡片 -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==================== 指示劑變色與廣用試紙比色卡彈窗 ==================== -->
+  <div id="color-chart-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-amber-400 to-orange-400 px-6 py-4 flex items-center justify-between">
+        <h3 class="text-lg font-black text-slate-900 flex items-center gap-2">
+          🎨 酸鹼指示劑變色與廣用試紙比色卡
+        </h3>
+        <button onclick="closeColorChartModal()" class="w-8 h-8 rounded-full bg-white/40 hover:bg-white/80 flex items-center justify-center font-black text-slate-900 transition">
+          ✕
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 max-h-[80vh] overflow-y-auto text-xs sm:text-sm">
+        <div>
+          <h4 class="font-black text-slate-800 mb-2 text-sm">📌 國小自然課本常見指示劑變色規律</h4>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-center border-collapse">
+              <thead>
+                <tr class="bg-slate-100 text-slate-700 font-black">
+                  <th class="py-2 px-3 text-left">指示劑名稱</th>
+                  <th class="py-2 px-3 text-rose-700 bg-rose-50">酸性水溶液</th>
+                  <th class="py-2 px-3 text-emerald-700 bg-emerald-50">中性水溶液</th>
+                  <th class="py-2 px-3 text-blue-700 bg-blue-50">鹼性水溶液</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 font-bold">
+                <tr>
+                  <td class="py-2.5 px-3 text-left text-slate-800">紅色石蕊試紙</td>
+                  <td class="py-2.5 px-3 text-rose-600">維持紅色</td>
+                  <td class="py-2.5 px-3 text-rose-600">維持紅色</td>
+                  <td class="py-2.5 px-3 text-blue-600 bg-blue-50/40">變藍色</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 text-left text-slate-800">藍色石蕊試紙</td>
+                  <td class="py-2.5 px-3 text-rose-600 bg-rose-50/40">變紅色</td>
+                  <td class="py-2.5 px-3 text-blue-600">維持藍色</td>
+                  <td class="py-2.5 px-3 text-blue-600">維持藍色</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 text-left text-slate-800">紫色高麗菜汁</td>
+                  <td class="py-2.5 px-3 text-rose-600">偏紅 / 粉紅色</td>
+                  <td class="py-2.5 px-3 text-purple-600">維持紫色</td>
+                  <td class="py-2.5 px-3 text-emerald-700">藍綠 / 黃綠色</td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 text-left text-slate-800">酚酞指示劑</td>
+                  <td class="py-2.5 px-3 text-slate-500">維持無色</td>
+                  <td class="py-2.5 px-3 text-slate-500">維持無色</td>
+                  <td class="py-2.5 px-3 text-pink-600 bg-pink-50/40">變桃紅色</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-black text-slate-800 mb-2 text-sm">🌈 廣用試紙 pH 1 ~ 14 標準比色卡</h4>
+          <div class="grid grid-cols-7 sm:grid-cols-14 gap-1 text-center font-black text-[11px]">
+            <div class="rounded-lg p-1.5 text-white bg-[#dc2626]">pH 1<br>深紅</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#ef4444]">pH 2<br>紅色</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#f97316]">pH 3<br>橙紅</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#fb923c]">pH 4<br>橙色</div>
+            <div class="rounded-lg p-1.5 text-slate-900 bg-[#facc15]">pH 5<br>黃橙</div>
+            <div class="rounded-lg p-1.5 text-slate-900 bg-[#fde047]">pH 6<br>黃色</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#22c55e]">pH 7<br>綠色</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#10b981]">pH 8<br>藍綠</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#06b6d4]">pH 9<br>青藍</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#3b82f6]">pH 10<br>藍色</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#2563eb]">pH 11<br>深藍</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#4f46e5]">pH 12<br>靛藍</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#7c3aed]">pH 13<br>紫色</div>
+            <div class="rounded-lg p-1.5 text-white bg-[#581c87]">pH 14<br>深紫</div>
+          </div>
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mt-1.5 px-1">
+            <span class="text-rose-600">◀ 酸性越強 (pH &lt; 7)</span>
+            <span class="text-emerald-600">中性 (pH = 7)</span>
+            <span class="text-indigo-600">鹼性越強 (pH &gt; 7) ▶</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-slate-50 px-6 py-3 border-t border-slate-200 flex justify-end">
+        <button onclick="closeColorChartModal()" class="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm transition">
+          我知道了
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 預設資料定義（全新鍵名，強制初始化 8 種無爭議課本標準待測水溶液）
+    // =========================================================================
+    const STORAGE_KEY = 'acid_base_lab_final_8_solutions_v1';
+
+    const DEFAULT_SOLUTIONS = [
+      {
+        id: 'sol_salt',
+        name: '食鹽水',
+        category: 'neutral',
+        ph: 7.0,
+        color: '#e0f2fe',
+        fizzy: false,
+        note: '廚房常見調味料溶於水'
+      },
+      {
+        id: 'sol_sugar',
+        name: '糖水',
+        category: 'neutral',
+        ph: 7.0,
+        color: '#fefce8',
+        fizzy: false,
+        note: '蔗糖溶於水，喝起來甜甜的'
+      },
+      {
+        id: 'sol_vinegar',
+        name: '白醋',
+        category: 'weak_acid',
+        ph: 3.0,
+        color: '#fef3c7',
+        fizzy: false,
+        note: '含有醋酸，聞起來有酸味'
+      },
+      {
+        id: 'sol_baking_soda',
+        name: '小蘇打水',
+        category: 'weak_base',
+        ph: 8.5,
+        color: '#e0f2fe',
+        fizzy: false,
+        note: '常用於烘焙與清潔'
+      },
+      {
+        id: 'sol_soda',
+        name: '汽水',
+        category: 'weak_acid',
+        ph: 3.5,
+        color: '#ecfeff',
+        fizzy: true,
+        note: '含有二氧化碳溶於水形成的碳酸'
+      },
+      {
+        id: 'sol_limewater',
+        name: '石灰水',
+        category: 'strong_base',
+        ph: 11.5,
+        color: '#f1f5f9',
+        fizzy: false,
+        note: '氫氧化鈣水溶液，可用來檢驗二氧化碳'
+      },
+      {
+        id: 'sol_hcl',
+        name: '稀鹽酸',
+        category: 'strong_acid',
+        ph: 1.5,
+        color: '#e0f2fe',
+        fizzy: false,
+        note: '實驗室常見強酸，操作時需特別注意安全'
+      },
+      {
+        id: 'sol_naoh',
+        name: '氫氧化鈉水溶液',
+        category: 'strong_base',
+        ph: 13.0,
+        color: '#e0f2fe',
+        fizzy: false,
+        note: '實驗室常見強鹼，摸起來滑滑的、具腐蝕性'
+      }
+    ];
+
+    // =========================================================================
+    // 2. 全域狀態管理
+    // =========================================================================
+    let solutions = [];
+    let currentMode = 'explore';
+    let currentSolutionId = 'sol_salt';
+    let soundEnabled = true;
+    let audioCtx = null;
+    let isAnimating = false;
+
+    // 滴管吸取與燒杯狀態
+    let pipetteHasLiquid = false;
+    let beakerIndicatorAdded = null;
+    let paperTestedState = {
+      red_litmus: false,
+      blue_litmus: false,
+      universal: false
+    };
+
+    // 實驗紀錄表狀態
+    let labRecords = {};
+
+    // 闖關模式狀態
+    let challengeState = {
+      score: 0,
+      streak: 0,
+      questionIndex: 0,
+      questionType: 'name',
+      mysterySolution: null,
+      mysteryLabel: '未知液體 A',
+      answered: false
+    };
+
+    // 統一 Pointer 拖曳控制器狀態
+    let activeDrag = null;
+
+    // =========================================================================
+    // 3. 初始化與資料存取
+    // =========================================================================
+    function initApp() {
+      loadSolutionsFromStorage();
+      if (!solutions || solutions.length === 0) {
+        solutions = JSON.parse(JSON.stringify(DEFAULT_SOLUTIONS));
+        saveSolutionsToStorage();
+      }
+      currentSolutionId = solutions[0].id;
+      renderSolutionGrid();
+      resetBeaker(true);
+      resetPaperDish(true);
+      renderRecordTable();
+      setupPointerInteractions();
+    }
+
+    function loadSolutionsFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].id && parsed[0].name) {
+            solutions = parsed;
+            return;
+          }
+        }
+      } catch (e) {
+        console.warn('讀取儲存設定失敗，使用預設 8 種水溶液', e);
+      }
+      solutions = JSON.parse(JSON.stringify(DEFAULT_SOLUTIONS));
+      saveSolutionsToStorage();
+    }
+
+    function saveSolutionsToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(solutions));
+      } catch (e) {
+        console.warn('儲存設定至 localStorage 失敗', e);
+      }
+    }
+
+    // =========================================================================
+    // 4. Web Audio 合成音效系統
+    // =========================================================================
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      const label = document.querySelector('#btn-sound span:last-child');
+      if (label) label.textContent = soundEnabled ? '音效開' : '音效關';
+      if (soundEnabled) {
+        initAudio();
+        playSoundEffect('click');
+      }
+    }
+
+    function playSoundEffect(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'draw') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.exponentialRampToValueAtTime(640, now + 0.16);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+          osc.start(now);
+          osc.stop(now + 0.18);
+        } else if (type === 'drop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(580, now);
+          osc.frequency.exponentialRampToValueAtTime(280, now + 0.14);
+          gain.gain.setValueAtTime(0.16, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
+          osc.start(now);
+          osc.stop(now + 0.15);
+        } else if (type === 'pour') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.exponentialRampToValueAtTime(420, now + 0.22);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
+          osc.start(now);
+          osc.stop(now + 0.24);
+        } else if (type === 'success') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'triangle';
+            o.connect(g);
+            g.connect(audioCtx.destination);
+            o.frequency.setValueAtTime(freq, now + idx * 0.08);
+            g.gain.setValueAtTime(0.14, now + idx * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.25);
+            o.start(now + idx * 0.08);
+            o.stop(now + idx * 0.08 + 0.26);
+          });
+        } else if (type === 'error') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(190, now);
+          osc.frequency.linearRampToValueAtTime(140, now + 0.25);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.26);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        } else {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(460, now);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.07);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. 酸鹼變色科學演算核心
+    // =========================================================================
+    function getActiveSolution() {
+      if (currentMode === 'challenge' && challengeState.mysterySolution) {
+        return challengeState.mysterySolution;
+      }
+      return solutions.find(s => s.id === currentSolutionId) || solutions[0];
+    }
+
+    function getNatureGroup(category) {
+      if (category === 'strong_acid' || category === 'weak_acid') return 'acid';
+      if (category === 'strong_base' || category === 'weak_base') return 'base';
+      return 'neutral';
+    }
+
+    function getCategoryMeta(category) {
+      const map = {
+        strong_acid: { short: '強酸性', badgeClass: 'bg-rose-100 text-rose-700' },
+        weak_acid:   { short: '弱酸性', badgeClass: 'bg-orange-100 text-orange-700' },
+        neutral:     { short: '中性',   badgeClass: 'bg-emerald-100 text-emerald-700' },
+        weak_base:   { short: '弱鹼性', badgeClass: 'bg-sky-100 text-sky-700' },
+        strong_base: { short: '強鹼性', badgeClass: 'bg-indigo-100 text-indigo-700' }
+      };
+      return map[category] || map.neutral;
+    }
+
+    function getUniversalPaperResult(ph) {
+      const rounded = Math.max(1, Math.min(14, Math.round(ph)));
+      const table = {
+        1:  { color: '#dc2626', text: '深紅色 (pH 1)' },
+        2:  { color: '#ef4444', text: '紅色 (pH 2)' },
+        3:  { color: '#f97316', text: '橙紅色 (pH 3)' },
+        4:  { color: '#fb923c', text: '橙色 (pH 4)' },
+        5:  { color: '#facc15', text: '黃橙色 (pH 5)' },
+        6:  { color: '#fde047', text: '黃色 (pH 6)' },
+        7:  { color: '#22c55e', text: '綠色 (pH 7)' },
+        8:  { color: '#10b981', text: '藍綠色 (pH 8)' },
+        9:  { color: '#06b6d4', text: '青藍色 (pH 9)' },
+        10: { color: '#3b82f6', text: '藍色 (pH 10)' },
+        11: { color: '#2563eb', text: '深藍色 (pH 11)' },
+        12: { color: '#4f46e5', text: '靛藍色 (pH 12)' },
+        13: { color: '#7c3aed', text: '紫色 (pH 13)' },
+        14: { color: '#581c87', text: '深紫色 (pH 14)' }
+      };
+      return table[rounded];
+    }
+
+    function getLiquidIndicatorResult(indicatorType, sol) {
+      const cat = sol.category;
+      if (indicatorType === 'cabbage') {
+        if (cat === 'strong_acid') {
+          return { hex: '#f43f5e', topHex: '#fb7185', text: '變成鮮紅色', recordText: '紅色' };
+        }
+        if (cat === 'weak_acid') {
+          return { hex: '#ec4899', topHex: '#f472b6', text: '變成粉紅色', recordText: '粉紅色' };
+        }
+        if (cat === 'neutral') {
+          return { hex: '#9333ea', topHex: '#a855f7', text: '維持紫色', recordText: '維持紫色' };
+        }
+        if (cat === 'weak_base') {
+          return { hex: '#0d9488', topHex: '#14b8a6', text: '變成藍綠色', recordText: '藍綠色' };
+        }
+        return { hex: '#84cc16', topHex: '#a3e635', text: '變成黃綠色', recordText: '黃綠色' };
+      } else {
+        // 酚酞指示劑
+        const nature = getNatureGroup(cat);
+        if (nature === 'base') {
+          return { hex: '#db2777', topHex: '#f472b6', text: '變成桃紅色', recordText: '變桃紅色' };
+        }
+        return { hex: sol.color, topHex: sol.color, text: '維持無色透明', recordText: '維持無色' };
+      }
+    }
+
+    // =========================================================================
+    // 6. 燒杯、滴管吸取與試紙滴落互動控制
+    // =========================================================================
+    function selectSolution(solId) {
+      if (currentMode !== 'explore') return;
+      currentSolutionId = solId;
+      playSoundEffect('pour');
+      renderSolutionGrid();
+      resetBeaker(true);
+      resetPaperDish(true);
+      const sol = getActiveSolution();
+      document.getElementById('observation-text').textContent = `已倒入「${sol.name}」，請點擊燒杯用滴管吸取水溶液！`;
+    }
+
+    function resetBeaker(silent = false) {
+      const sol = getActiveSolution();
+      if (!sol) return;
+
+      beakerIndicatorAdded = null;
+      pipetteHasLiquid = false;
+
+      const liquidEl = document.getElementById('beaker-liquid');
+      const topEl = document.getElementById('beaker-liquid-top');
+      const bubblesEl = document.getElementById('soda-bubbles-group');
+      const labelEl = document.getElementById('current-beaker-label');
+      const badgeEl = document.getElementById('current-beaker-badge');
+      const svgTextEl = document.getElementById('svg-beaker-text');
+
+      liquidEl.setAttribute('fill', sol.color);
+      liquidEl.setAttribute('fill-opacity', '0.75');
+      topEl.setAttribute('fill', sol.color);
+      topEl.setAttribute('fill-opacity', '0.9');
+
+      if (sol.fizzy) {
+        bubblesEl.classList.remove('hidden');
+      } else {
+        bubblesEl.classList.add('hidden');
+      }
+
+      if (currentMode === 'challenge' && !challengeState.answered) {
+        labelEl.textContent = challengeState.mysteryLabel;
+        badgeEl.classList.add('hidden');
+        svgTextEl.textContent = challengeState.mysteryLabel;
+      } else {
+        labelEl.textContent = sol.name;
+        if (currentMode === 'challenge' && challengeState.answered) {
+          const meta = getCategoryMeta(sol.category);
+          badgeEl.textContent = `${meta.short} (pH ${sol.ph.toFixed(1)})`;
+          badgeEl.className = `inline-block text-xs font-bold px-2.5 py-1 rounded-full ${meta.badgeClass}`;
+        } else {
+          badgeEl.classList.add('hidden');
+        }
+        svgTextEl.textContent = sol.name;
+      }
+
+      updatePipetteVisualState();
+
+      if (!silent) {
+        playSoundEffect('pour');
+        document.getElementById('observation-text').textContent = `已重新倒好一杯「${labelEl.textContent}」，滴管已清洗乾淨。`;
+        showToast('已清洗燒杯並重倒一杯！', 'info');
+      }
+    }
+
+    function resetPaperDish(silent = false) {
+      paperTestedState = { red_litmus: false, blue_litmus: false, universal: false };
+
+      ['red_litmus', 'blue_litmus', 'universal'].forEach(type => {
+        const stain = document.getElementById(`paper-stain-${type}`);
+        const status = document.getElementById(`paper-status-${type}`);
+        const anim = document.getElementById(`paper-drop-anim-${type}`);
+        if (stain) {
+          stain.className = 'hidden w-7 h-7 rounded-full blur-[1px]';
+          stain.style.backgroundColor = 'transparent';
+        }
+        if (status) {
+          status.textContent = '乾燥';
+          status.className = 'text-[11px] font-bold text-slate-400 mt-1 text-center';
+        }
+        if (anim) anim.innerHTML = '';
+      });
+
+      if (!silent) {
+        playSoundEffect('click');
+        showToast('已更換三張全新乾燥試紙！', 'info');
+      }
+    }
+
+    function updatePipetteVisualState() {
+      const innerLiquid = document.getElementById('pipette-inner-liquid');
+      const dot = document.getElementById('pipette-status-dot');
+      const text = document.getElementById('pipette-status-text');
+      const btn = document.getElementById('btn-draw-pipette');
+      const dishBadge = document.getElementById('dish-guide-badge');
+      const paperCards = document.querySelectorAll('.paper-slot-card');
+
+      const sol = getActiveSolution();
+      const fillHex = (sol && sol.color && sol.color !== '#e0f2fe' && sol.color !== '#f1f5f9') ? sol.color : '#38bdf8';
+
+      if (pipetteHasLiquid) {
+        innerLiquid.setAttribute('fill', fillHex);
+        innerLiquid.setAttribute('fill-opacity', '0.85');
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping inline-block';
+        text.textContent = '✅ 已吸取水溶液！請點擊或拖曳至右側試紙';
+        btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-black transition shadow-sm border flex items-center gap-1.5 bg-emerald-50 text-emerald-800 border-emerald-400';
+        if (dishBadge) {
+          dishBadge.textContent = '✨ 請點擊任一張試紙滴下！';
+          dishBadge.className = 'text-[11px] font-black text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full';
+        }
+        paperCards.forEach(c => c.classList.add('paper-ready-guide'));
+      } else {
+        innerLiquid.setAttribute('fill-opacity', '0');
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-300 inline-block';
+        text.textContent = '步驟1：點燒杯或滴管吸取水溶液';
+        btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-black transition shadow-xs border flex items-center gap-1.5 bg-white hover:bg-sky-50 text-sky-700 border-sky-300 active:scale-95';
+        if (dishBadge) {
+          dishBadge.textContent = '吸取後點擊或拖曳至試紙';
+          dishBadge.className = 'text-[11px] font-bold text-sky-700 bg-sky-50 px-2 py-0.5 rounded-full';
+        }
+        paperCards.forEach(c => c.classList.remove('paper-ready-guide'));
+      }
+    }
+
+    function drawSampleWithPipette(silent = false) {
+      if (beakerIndicatorAdded) {
+        showToast('這杯水溶液已經加入液體指示劑囉！請先點「清洗燒杯 / 重倒一杯」再用滴管吸取。', 'error');
+        playSoundEffect('error');
+        return false;
+      }
+
+      const bulb = document.getElementById('pipette-bulb');
+      if (bulb) {
+        bulb.classList.remove('animate-squeeze');
+        void bulb.offsetWidth;
+        bulb.classList.add('animate-squeeze');
+      }
+
+      pipetteHasLiquid = true;
+      updatePipetteVisualState();
+
+      if (!silent) {
+        playSoundEffect('draw');
+        const label = document.getElementById('current-beaker-label').textContent;
+        document.getElementById('observation-text').textContent = `滴管已吸取「${label}」！請點擊右側紅色石蕊、藍色石蕊或廣用試紙滴下觀察。`;
+      }
+      return true;
+    }
+
+    function dropSampleOnPaper(paperType) {
+      if (!pipetteHasLiquid) {
+        if (beakerIndicatorAdded) {
+          showToast('燒杯內已加入液體指示劑，請先「清洗燒杯 / 重倒一杯」再吸取純水溶液測試試紙！', 'error');
+          playSoundEffect('error');
+          return;
+        }
+        // 貼心防呆：若學生直接點試紙，自動幫他從目前燒杯吸取並滴下，同時給予提示
+        drawSampleWithPipette(true);
+      }
+
+      const sol = getActiveSolution();
+      if (!sol) return;
+
+      playSoundEffect('drop');
+
+      const animContainer = document.getElementById(`paper-drop-anim-${paperType}`);
+      const stainEl = document.getElementById(`paper-stain-${paperType}`);
+      const statusEl = document.getElementById(`paper-status-${paperType}`);
+
+      // 顯示滴管滴落水滴動畫
+      if (animContainer) {
+        animContainer.innerHTML = `
+          <div class="animate-paper-drop flex flex-col items-center">
+            <div class="w-2.5 h-3.5 rounded-full bg-sky-400/90 border border-sky-600/40 shadow-xs"></div>
+          </div>
+        `;
+      }
+
+      const nature = getNatureGroup(sol.category);
+      let stainColor = '#ef4444';
+      let statusText = '';
+      let recordValue = '';
+      let paperName = '';
+
+      if (paperType === 'red_litmus') {
+        paperName = '紅色石蕊試紙';
+        if (nature === 'base') {
+          stainColor = '#2563eb';
+          statusText = '變藍色';
+          recordValue = '變藍色';
+        } else {
+          stainColor = '#be123c';
+          statusText = '維持紅色';
+          recordValue = '維持紅色';
+        }
+      } else if (paperType === 'blue_litmus') {
+        paperName = '藍色石蕊試紙';
+        if (nature === 'acid') {
+          stainColor = '#e11d48';
+          statusText = '變紅色';
+          recordValue = '變紅色';
+        } else {
+          stainColor = '#1d4ed8';
+          statusText = '維持藍色';
+          recordValue = '維持藍色';
+        }
+      } else {
+        paperName = '廣用試紙';
+        const uni = getUniversalPaperResult(sol.ph);
+        stainColor = uni.color;
+        statusText = uni.text;
+        recordValue = uni.text;
+      }
+
+      setTimeout(() => {
+        if (stainEl) {
+          stainEl.style.backgroundColor = stainColor;
+          stainEl.className = 'animate-stain w-8 h-8 rounded-full blur-[0.5px] shadow-inner';
+        }
+        if (statusEl) {
+          statusEl.textContent = statusText;
+          statusEl.className = 'text-[11px] font-black text-slate-800 mt-1 text-center';
+        }
+        if (animContainer) {
+          animContainer.innerHTML = '';
+        }
+      }, 280);
+
+      paperTestedState[paperType] = true;
+
+      const displaySolName = (currentMode === 'challenge' && !challengeState.answered)
+        ? challengeState.mysteryLabel
+        : sol.name;
+
+      document.getElementById('observation-text').textContent =
+        `將「${displaySolName}」滴在【${paperName}】上 ➔ ${statusText}！（滴管內仍有液體，可繼續滴其他試紙）`;
+
+      recordExperimentResult(sol, paperType, recordValue);
+    }
+
+    function applyLiquidIndicator(indicatorType) {
+      if (isAnimating) return;
+      const sol = getActiveSolution();
+      if (!sol) return;
+
+      isAnimating = true;
+      playSoundEffect('drop');
+
+      const stage = document.getElementById('dropper-animation-stage');
+      const dropColor = indicatorType === 'cabbage' ? '#9333ea' : '#f472b6';
+      const indName = indicatorType === 'cabbage' ? '紫色高麗菜汁' : '酚酞指示劑';
+
+      stage.innerHTML = `
+        <div class="animate-drop-beaker flex flex-col items-center">
+          <div class="w-4 h-5 rounded-full shadow-md" style="background-color: ${dropColor};"></div>
+        </div>
+      `;
+
+      const res = getLiquidIndicatorResult(indicatorType, sol);
+
+      setTimeout(() => {
+        const liquidEl = document.getElementById('beaker-liquid');
+        const topEl = document.getElementById('beaker-liquid-top');
+
+        liquidEl.setAttribute('fill', res.hex);
+        liquidEl.setAttribute('fill-opacity', indicatorType === 'phenolphthalein' && getNatureGroup(sol.category) !== 'base' ? '0.75' : '0.88');
+        topEl.setAttribute('fill', res.topHex);
+        topEl.setAttribute('fill-opacity', '0.95');
+
+        beakerIndicatorAdded = indicatorType;
+        pipetteHasLiquid = false;
+        updatePipetteVisualState();
+
+        const displaySolName = (currentMode === 'challenge' && !challengeState.answered)
+          ? challengeState.mysteryLabel
+          : sol.name;
+
+        document.getElementById('observation-text').textContent =
+          `在「${displaySolName}」滴入【${indName}】➔ 水溶液${res.text}！`;
+
+        recordExperimentResult(sol, indicatorType, res.recordText);
+        stage.innerHTML = '';
+        isAnimating = false;
+      }, 420);
+    }
+
+    // =========================================================================
+    // 7. 統一 Pointer 事件拖曳與點擊系統（絕無殘影、滑鼠與觸控平板皆滑順好控）
+    // =========================================================================
+    function setupPointerInteractions() {
+      const beakerZone = document.getElementById('beaker-interactive-zone');
+      const cabbageBtn = document.getElementById('bottle-cabbage');
+      const phenolBtn = document.getElementById('bottle-phenolphthalein');
+
+      if (beakerZone) {
+        beakerZone.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.preventDefault();
+          startPointerTrack(e, 'pipette');
+        });
+      }
+
+      if (cabbageBtn) {
+        cabbageBtn.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.preventDefault();
+          startPointerTrack(e, 'cabbage');
+        });
+      }
+
+      if (phenolBtn) {
+        phenolBtn.addEventListener('pointerdown', (e) => {
+          if (e.button !== undefined && e.button !== 0) return;
+          e.preventDefault();
+          startPointerTrack(e, 'phenolphthalein');
+        });
+      }
+
+      window.addEventListener('pointermove', handleGlobalPointerMove, { passive: false });
+      window.addEventListener('pointerup', handleGlobalPointerUp);
+      window.addEventListener('pointercancel', cancelActiveDrag);
+    }
+
+    function startPointerTrack(e, kind) {
+      activeDrag = {
+        kind,
+        startX: e.clientX,
+        startY: e.clientY,
+        isDragging: false,
+        hoverTarget: null
+      };
+    }
+
+    function handleGlobalPointerMove(e) {
+      if (!activeDrag) return;
+      const dx = e.clientX - activeDrag.startX;
+      const dy = e.clientY - activeDrag.startY;
+      const dist = Math.hypot(dx, dy);
+
+      if (!activeDrag.isDragging && dist >= 8) {
+        activeDrag.isDragging = true;
+
+        if (activeDrag.kind === 'pipette') {
+          if (!pipetteHasLiquid) {
+            const ok = drawSampleWithPipette(true);
+            if (!ok) {
+              cancelActiveDrag();
+              return;
+            }
+          }
+          document.getElementById('beaker-pipette-group').style.opacity = '0.25';
+          showFloatingGhost('pipette', e.clientX, e.clientY);
+        } else {
+          showFloatingGhost(activeDrag.kind, e.clientX, e.clientY);
+        }
+      }
+
+      if (activeDrag.isDragging) {
+        e.preventDefault();
+        updateFloatingGhostPosition(e.clientX, e.clientY);
+        detectDropTargetHover(e.clientX, e.clientY);
+      }
+    }
+
+    function handleGlobalPointerUp(e) {
+      if (!activeDrag) return;
+      const dragInfo = activeDrag;
+
+      if (!dragInfo.isDragging) {
+        // 視為單純點擊
+        cancelActiveDrag();
+        if (dragInfo.kind === 'pipette') {
+          drawSampleWithPipette(false);
+        } else {
+          applyLiquidIndicator(dragInfo.kind);
+        }
+        return;
+      }
+
+      // 拖曳放開時的碰撞處理
+      const target = dragInfo.hoverTarget;
+      cancelActiveDrag();
+
+      if (dragInfo.kind === 'pipette' && target && target.startsWith('paper:')) {
+        const paperType = target.split(':')[1];
+        dropSampleOnPaper(paperType);
+      } else if ((dragInfo.kind === 'cabbage' || dragInfo.kind === 'phenolphthalein') && target === 'beaker') {
+        applyLiquidIndicator(dragInfo.kind);
+      }
+    }
+
+    function cancelActiveDrag() {
+      const ghost = document.getElementById('floating-drag-ghost');
+      if (ghost) {
+        ghost.classList.add('hidden');
+        ghost.style.transform = 'translate3d(-9999px, -9999px, 0)';
+      }
+      const beakerPipette = document.getElementById('beaker-pipette-group');
+      if (beakerPipette) beakerPipette.style.opacity = '1';
+
+      document.querySelectorAll('.paper-slot-card').forEach(el => el.classList.remove('paper-hover-target'));
+      const beakerZone = document.getElementById('beaker-interactive-zone');
+      if (beakerZone) beakerZone.classList.remove('beaker-hover-target');
+
+      activeDrag = null;
+    }
+
+    function showFloatingGhost(kind, x, y) {
+      const ghost = document.getElementById('floating-drag-ghost');
+      if (!ghost) return;
+
+      if (kind === 'pipette') {
+        ghost.innerHTML = `
+          <div class="w-12 h-28 flex items-center justify-center drop-shadow-lg">
+            <svg viewBox="0 0 32 140" class="w-full h-full">
+              <path d="M 8 4 C 8 -2, 24 -2, 24 4 L 26 28 L 6 28 Z" fill="#0284c7" />
+              <rect x="4" y="26" width="24" height="6" rx="2.5" fill="#bae6fd" stroke="#0369a1" stroke-width="1" />
+              <path d="M 9 32 L 23 32 L 19 124 L 16 138 L 13 124 Z" fill="rgba(255,255,255,0.92)" stroke="#334155" stroke-width="1.5" />
+              <path d="M 10.5 64 L 21.5 64 L 18.5 123 L 16 135 L 13.5 123 Z" fill="#38bdf8" fill-opacity="0.85" />
+            </svg>
+          </div>
+        `;
+      } else {
+        const isCabbage = kind === 'cabbage';
+        const color = isCabbage ? '#9333ea' : '#ec4899';
+        const label = isCabbage ? '紫色高麗菜汁' : '酚酞指示劑';
+        ghost.innerHTML = `
+          <div class="px-3.5 py-2 rounded-2xl text-white font-black text-xs shadow-xl border-2 border-white flex items-center gap-1.5" style="background-color: ${color};">
+            <span>💧</span><span>${label}</span>
+          </div>
+        `;
+      }
+
+      ghost.classList.remove('hidden');
+      updateFloatingGhostPosition(x, y);
+    }
+
+    function updateFloatingGhostPosition(x, y) {
+      const ghost = document.getElementById('floating-drag-ghost');
+      if (!ghost) return;
+      ghost.style.transform = `translate3d(${x - 24}px, ${y - 40}px, 0)`;
+    }
+
+    function detectDropTargetHover(x, y) {
+      if (!activeDrag) return;
+      let matched = null;
+
+      if (activeDrag.kind === 'pipette') {
+        const paperTypes = ['red_litmus', 'blue_litmus', 'universal'];
+        paperTypes.forEach(type => {
+          const el = document.getElementById(`paper-slot-${type}`);
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          const pad = 16;
+          if (x >= rect.left - pad && x <= rect.right + pad && y >= rect.top - pad && y <= rect.bottom + pad) {
+            el.classList.add('paper-hover-target');
+            matched = `paper:${type}`;
+          } else {
+            el.classList.remove('paper-hover-target');
+          }
+        });
+      } else {
+        const beakerZone = document.getElementById('beaker-interactive-zone');
+        if (beakerZone) {
+          const rect = beakerZone.getBoundingClientRect();
+          const pad = 20;
+          if (x >= rect.left - pad && x <= rect.right + pad && y >= rect.top - pad && y <= rect.bottom + pad) {
+            beakerZone.classList.add('beaker-hover-target');
+            matched = 'beaker';
+          } else {
+            beakerZone.classList.remove('beaker-hover-target');
+          }
+        }
+      }
+
+      activeDrag.hoverTarget = matched;
+    }
+
+    // =========================================================================
+    // 8. 自動實驗紀錄表管理
+    // =========================================================================
+    function recordExperimentResult(sol, testKey, resultText) {
+      if (currentMode === 'challenge' && !challengeState.answered) {
+        return; // 闖關作答前不提前暴雷紀錄表名稱
+      }
+
+      if (!labRecords[sol.id]) {
+        labRecords[sol.id] = {
+          name: sol.name,
+          category: sol.category,
+          red_litmus: '—',
+          blue_litmus: '—',
+          cabbage: '—',
+          phenolphthalein: '—',
+          universal: '—'
+        };
+      }
+      labRecords[sol.id][testKey] = resultText;
+      renderRecordTable();
+    }
+
+    function renderRecordTable() {
+      const tbody = document.getElementById('record-table-body');
+      const keys = Object.keys(labRecords);
+
+      if (keys.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-6 text-slate-400 font-bold text-xs sm:text-sm">
+              尚未有實驗紀錄，請選擇左側水溶液並使用試紙或指示劑開始測試！
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = keys.map(id => {
+        const r = labRecords[id];
+        const meta = getCategoryMeta(r.category);
+        return `
+          <tr class="hover:bg-sky-50/50 transition">
+            <td class="py-2.5 px-3 text-left font-black text-slate-800">${r.name}</td>
+            <td class="py-2.5 px-2 font-bold ${r.red_litmus === '變藍色' ? 'text-blue-600' : 'text-slate-600'}">${r.red_litmus}</td>
+            <td class="py-2.5 px-2 font-bold ${r.blue_litmus === '變紅色' ? 'text-rose-600' : 'text-slate-600'}">${r.blue_litmus}</td>
+            <td class="py-2.5 px-2 font-bold text-purple-700">${r.cabbage}</td>
+            <td class="py-2.5 px-2 font-bold ${r.phenolphthalein === '變桃紅色' ? 'text-pink-600' : 'text-slate-600'}">${r.phenolphthalein}</td>
+            <td class="py-2.5 px-2 font-bold text-slate-700">${r.universal}</td>
+            <td class="py-2.5 px-3">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${meta.badgeClass}">${meta.short}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function clearLabRecords() {
+      labRecords = {};
+      renderRecordTable();
+      playSoundEffect('click');
+      showToast('已清空實驗紀錄表！', 'info');
+    }
+
+    // =========================================================================
+    // 9. 左側 8 種水溶液選擇櫃渲染（探索模式不預先暴雷酸鹼標籤）
+    // =========================================================================
+    function renderSolutionGrid() {
+      const grid = document.getElementById('solution-grid');
+      const badge = document.getElementById('solution-count-badge');
+      badge.textContent = `共 ${solutions.length} 種`;
+
+      grid.innerHTML = solutions.map(sol => {
+        const isSelected = sol.id === currentSolutionId;
+        const activeClass = isSelected
+          ? 'ring-2 ring-sky-500 bg-sky-50 border-sky-400'
+          : 'bg-white border-slate-200 hover:border-sky-300 hover:bg-sky-50/40';
+
+        return `
+          <button data-id="${sol.id}" onclick="selectSolution('${sol.id}')"
+                  class="sol-card-btn flex items-center gap-3 p-3 rounded-2xl border-2 transition text-left shadow-2xs ${activeClass}">
+            <div class="w-10 h-10 rounded-xl border border-slate-300/80 shrink-0 flex items-center justify-center relative overflow-hidden"
+                 style="background-color: ${sol.color};">
+              <div class="w-full h-1/2 bg-white/35 absolute top-0"></div>
+              ${sol.fizzy ? '<span class="text-sm relative z-10">🫧</span>' : ''}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="font-black text-sm sm:text-base text-slate-800 leading-snug">${sol.name}</div>
+              <div class="text-[11px] text-slate-400 font-bold mt-0.5">點擊倒入燒杯</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 10. 闖關挑戰模式（「猜猜看我是誰」）
+    // =========================================================================
+    function startChallengeMode() {
+      challengeState.score = 0;
+      challengeState.streak = 0;
+      challengeState.questionIndex = 0;
+      updateChallengeScoreUI();
+      nextChallengeQuestion();
+    }
+
+    function setChallengeType(type) {
+      challengeState.questionType = type;
+      const btnName = document.getElementById('qtype-name');
+      const btnNature = document.getElementById('qtype-nature');
+
+      if (type === 'name') {
+        btnName.className = 'flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition';
+        btnNature.className = 'flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      } else {
+        btnNature.className = 'flex-1 py-1.5 rounded-lg bg-white text-indigo-700 shadow-xs transition';
+        btnName.className = 'flex-1 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+      }
+      renderChallengeOptions();
+    }
+
+    function nextChallengeQuestion() {
+      if (solutions.length === 0) return;
+
+      const letters = 'ABCDEFGHI';
+      const labelChar = letters[challengeState.questionIndex % letters.length];
+      challengeState.questionIndex += 1;
+      challengeState.mysteryLabel = `未知液體 ${labelChar}`;
+      challengeState.answered = false;
+
+      let candidates = solutions;
+      if (solutions.length > 1 && challengeState.mysterySolution) {
+        candidates = solutions.filter(s => s.id !== challengeState.mysterySolution.id);
+      }
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+      challengeState.mysterySolution = picked;
+
+      document.getElementById('mystery-title').textContent = challengeState.mysteryLabel;
+      resetBeaker(true);
+      resetPaperDish(true);
+      renderChallengeOptions();
+    }
+
+    function renderChallengeOptions() {
+      const container = document.getElementById('challenge-options');
+      const promptLabel = document.getElementById('challenge-prompt-label');
+      const target = challengeState.mysterySolution;
+      if (!target) return;
+
+      if (challengeState.questionType === 'nature') {
+        promptLabel.textContent = '請根據指示劑變色，判斷這杯未知液體的酸鹼性質：';
+        container.className = 'grid grid-cols-3 gap-2 mb-3';
+        const choices = [
+          { value: 'acid', label: '🔴 酸性', style: 'border-rose-200 hover:bg-rose-50 text-rose-700' },
+          { value: 'neutral', label: '🟢 中性', style: 'border-emerald-200 hover:bg-emerald-50 text-emerald-700' },
+          { value: 'base', label: '🔵 鹼性', style: 'border-blue-200 hover:bg-blue-50 text-blue-700' }
+        ];
+        container.innerHTML = choices.map(c => `
+          <button onclick="submitChallengeAnswer('${c.value}')"
+                  class="py-3 px-2 rounded-xl bg-white border-2 font-black text-sm shadow-2xs transition active:scale-95 ${c.style}">
+            ${c.label}
+          </button>
+        `).join('');
+      } else {
+        promptLabel.textContent = '請選出這杯未知液體的正確名稱（4選1）：';
+        container.className = 'grid grid-cols-2 gap-2 mb-3';
+
+        const others = solutions.filter(s => s.id !== target.id);
+        const shuffledOthers = others.sort(() => Math.random() - 0.5).slice(0, 3);
+        const optionPool = [target, ...shuffledOthers].sort(() => Math.random() - 0.5);
+
+        container.innerHTML = optionPool.map(opt => `
+          <button onclick="submitChallengeAnswer('${opt.id}')"
+                  class="py-2.5 px-3 rounded-xl bg-white border-2 border-indigo-100 hover:border-indigo-400 hover:bg-indigo-50 font-black text-xs sm:text-sm text-slate-800 shadow-2xs transition active:scale-95 truncate">
+            ${opt.name}
+          </button>
+        `).join('');
+      }
+    }
+
+    function submitChallengeAnswer(answerValue) {
+      if (challengeState.answered) {
+        showToast('這題已經答對囉！請點「換下一杯未知液體」繼續挑戰', 'info');
+        return;
+      }
+
+      const target = challengeState.mysterySolution;
+      let isCorrect = false;
+
+      if (challengeState.questionType === 'nature') {
+        isCorrect = (getNatureGroup(target.category) === answerValue);
+      } else {
+        isCorrect = (target.id === answerValue);
+      }
+
+      if (isCorrect) {
+        challengeState.answered = true;
+        challengeState.score += 10;
+        challengeState.streak += 1;
+        updateChallengeScoreUI();
+        playSoundEffect('success');
+
+        const meta = getCategoryMeta(target.category);
+        document.getElementById('current-beaker-label').textContent = `${challengeState.mysteryLabel} ＝ ${target.name}`;
+        document.getElementById('current-beaker-badge').textContent = `${meta.short} (pH ${target.ph.toFixed(1)})`;
+        document.getElementById('current-beaker-badge').className = `inline-block text-xs font-bold px-2.5 py-1 rounded-full ${meta.badgeClass}`;
+        document.getElementById('svg-beaker-text').textContent = target.name;
+
+        showToast(`🎉 太棒了答對了！這杯就是「${target.name}」（${meta.short}）`, 'success');
+      } else {
+        challengeState.streak = 0;
+        updateChallengeScoreUI();
+        playSoundEffect('error');
+        showToast('❌ 還差一點點！再用滴管滴幾種試紙或指示劑觀察看看吧！', 'error');
+      }
+    }
+
+    function updateChallengeScoreUI() {
+      document.getElementById('challenge-score').textContent = challengeState.score;
+      document.getElementById('challenge-streak').textContent = `連對 ${challengeState.streak} 題 🔥`;
+    }
+
+    // =========================================================================
+    // 11. 模式分頁切換
+    // =========================================================================
+    function switchMode(mode) {
+      currentMode = mode;
+
+      const tabs = {
+        explore: document.getElementById('tab-explore'),
+        challenge: document.getElementById('tab-challenge'),
+        teacher: document.getElementById('tab-teacher')
+      };
+      Object.keys(tabs).forEach(k => {
+        if (k === mode) {
+          tabs[k].className = 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-blue-700 shadow';
+        } else {
+          tabs[k].className = 'px-2.5 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-all text-white hover:bg-white/15';
+        }
+      });
+
+      const labWorkspace = document.getElementById('lab-workspace');
+      const teacherWorkspace = document.getElementById('teacher-workspace');
+      const explorePanel = document.getElementById('panel-explore-solutions');
+      const challengePanel = document.getElementById('panel-challenge-box');
+
+      if (mode === 'teacher') {
+        labWorkspace.classList.add('hidden');
+        teacherWorkspace.classList.remove('hidden');
+        renderTeacherList();
+      } else {
+        teacherWorkspace.classList.add('hidden');
+        labWorkspace.classList.remove('hidden');
+
+        if (mode === 'challenge') {
+          explorePanel.classList.add('hidden');
+          challengePanel.classList.remove('hidden');
+          startChallengeMode();
+        } else {
+          challengePanel.classList.add('hidden');
+          explorePanel.classList.remove('hidden');
+          renderSolutionGrid();
+          resetBeaker(true);
+          resetPaperDish(true);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 12. 教師自訂水溶液管理（CRUD + JSON 匯出/匯入 + 一鍵恢復 8 種預設）
+    // =========================================================================
+    function renderTeacherList() {
+      const listEl = document.getElementById('teacher-solution-list');
+      listEl.innerHTML = solutions.map(sol => {
+        const meta = getCategoryMeta(sol.category);
+        return `
+          <div class="flex flex-wrap items-center justify-between gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200 hover:border-blue-300 transition">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-10 h-10 rounded-xl border border-slate-300 shrink-0 flex items-center justify-center" style="background-color: ${sol.color};">
+                ${sol.fizzy ? '🫧' : ''}
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="font-black text-sm text-slate-800 truncate">${sol.name}</span>
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${meta.badgeClass}">${meta.short} · pH ${sol.ph.toFixed(1)}</span>
+                </div>
+                <p class="text-xs text-slate-500 truncate mt-0.5">${sol.note || '無補充說明'}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="editSolutionItem('${sol.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-blue-500 hover:text-blue-600 text-xs font-bold transition">
+                ✏️ 編輯
+              </button>
+              <button onclick="deleteSolutionItem('${sol.id}')" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:border-rose-500 hover:text-rose-600 text-xs font-bold transition">
+                🗑️ 刪除
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function syncDefaultPhByCategory() {
+      const cat = document.getElementById('edit-sol-category').value;
+      const phInput = document.getElementById('edit-sol-ph');
+      const defaults = { strong_acid: 1.5, weak_acid: 3.5, neutral: 7.0, weak_base: 8.5, strong_base: 13.0 };
+      phInput.value = defaults[cat] || 7.0;
+    }
+
+    function selectPresetColor(hex) {
+      document.getElementById('edit-sol-color').value = hex;
+    }
+
+    function saveSolutionForm(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-sol-id').value.trim();
+      const name = document.getElementById('edit-sol-name').value.trim();
+      const category = document.getElementById('edit-sol-category').value;
+      const ph = parseFloat(document.getElementById('edit-sol-ph').value) || 7.0;
+      const color = document.getElementById('edit-sol-color').value;
+      const fizzy = document.getElementById('edit-sol-fizzy').checked;
+      const note = document.getElementById('edit-sol-note').value.trim();
+
+      if (!name) return;
+
+      if (id) {
+        const idx = solutions.findIndex(s => s.id === id);
+        if (idx !== -1) {
+          solutions[idx] = { ...solutions[idx], name, category, ph, color, fizzy, note };
+          showToast(`已更新「${name}」的設定！`, 'success');
+        }
+      } else {
+        const newSol = {
+          id: 'sol_custom_' + Date.now(),
+          name,
+          category,
+          ph,
+          color,
+          fizzy,
+          note
+        };
+        solutions.push(newSol);
+        showToast(`已新增自訂水溶液「${name}」！`, 'success');
+      }
+
+      saveSolutionsToStorage();
+      resetEditorForm();
+      renderTeacherList();
+      renderSolutionGrid();
+    }
+
+    function editSolutionItem(id) {
+      const sol = solutions.find(s => s.id === id);
+      if (!sol) return;
+
+      document.getElementById('form-editor-title').textContent = `✏️ 編輯水溶液：${sol.name}`;
+      document.getElementById('edit-sol-id').value = sol.id;
+      document.getElementById('edit-sol-name').value = sol.name;
+      document.getElementById('edit-sol-category').value = sol.category;
+      document.getElementById('edit-sol-ph').value = sol.ph;
+      document.getElementById('edit-sol-color').value = sol.color;
+      document.getElementById('edit-sol-fizzy').checked = !!sol.fizzy;
+      document.getElementById('edit-sol-note').value = sol.note || '';
+      document.getElementById('btn-cancel-edit').classList.remove('hidden');
+    }
+
+    function resetEditorForm() {
+      document.getElementById('form-editor-title').textContent = '➕ 新增自訂水溶液';
+      document.getElementById('edit-sol-id').value = '';
+      document.getElementById('solution-editor-form').reset();
+      document.getElementById('edit-sol-category').value = 'weak_acid';
+      document.getElementById('edit-sol-ph').value = 3.0;
+      document.getElementById('edit-sol-color').value = '#e0f2fe';
+      document.getElementById('btn-cancel-edit').classList.add('hidden');
+    }
+
+    function deleteSolutionItem(id) {
+      if (solutions.length <= 2) {
+        showToast('實驗室至少需要保留 2 種水溶液喔！', 'error');
+        return;
+      }
+      const target = solutions.find(s => s.id === id);
+      solutions = solutions.filter(s => s.id !== id);
+      if (currentSolutionId === id) {
+        currentSolutionId = solutions[0].id;
+      }
+      saveSolutionsToStorage();
+      renderTeacherList();
+      renderSolutionGrid();
+      showToast(`已刪除「${target ? target.name : '水溶液'}」`, 'info');
+    }
+
+    function confirmResetDefaults() {
+      document.getElementById('reset-confirm-bar').classList.remove('hidden');
+    }
+
+    function cancelResetDefaults() {
+      document.getElementById('reset-confirm-bar').classList.add('hidden');
+    }
+
+    function executeResetDefaults() {
+      solutions = JSON.parse(JSON.stringify(DEFAULT_SOLUTIONS));
+      currentSolutionId = solutions[0].id;
+      saveSolutionsToStorage();
+      cancelResetDefaults();
+      resetEditorForm();
+      renderTeacherList();
+      renderSolutionGrid();
+      showToast('已恢復為系統預設的 8 種課本標準水溶液！', 'success');
+    }
+
+    function exportSolutionsJSON() {
+      const dataStr = JSON.stringify(solutions, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '酸鹼實驗室_自訂水溶液設定.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已匯出 JSON 設定檔！', 'success');
+    }
+
+    function importSolutionsJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (Array.isArray(parsed) && parsed.length > 0 && parsed[0].name && parsed[0].category) {
+            solutions = parsed;
+            currentSolutionId = solutions[0].id;
+            saveSolutionsToStorage();
+            renderTeacherList();
+            renderSolutionGrid();
+            showToast(`成功匯入 ${solutions.length} 種水溶液設定！`, 'success');
+          } else {
+            showToast('設定檔格式不正確，請確認檔案來源！', 'error');
+          }
+        } catch (err) {
+          showToast('讀取 JSON 檔案失敗，請確認格式無誤！', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 13. 比色卡 Modal 與輕量 Toast 通知（取代 alert）
+    // =========================================================================
+    function openColorChartModal() {
+      document.getElementById('color-chart-modal').classList.remove('hidden');
+    }
+
+    function closeColorChartModal() {
+      document.getElementById('color-chart-modal').classList.add('hidden');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        info: 'bg-slate-800/95 text-white border-slate-700',
+        success: 'bg-emerald-600/95 text-white border-emerald-500',
+        error: 'bg-rose-600/95 text-white border-rose-500'
+      };
+
+      toast.className = `px-4 py-2.5 rounded-2xl shadow-lg border text-xs sm:text-sm font-bold text-center transition-all duration-300 transform translate-y-0 opacity-100 ${styles[type] || styles.info}`;
+      toast.textContent = message;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2600);
+    }
+
+    // 啟動應用程式
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
